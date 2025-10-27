@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RentNest</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">
+      <i class="fa-solid fa-house-chimney"></i>
+      <h2>RentNest</h2>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#properties">Properties</a></li>
+      <li><a href="#add-property">Add Property</a></li>
+  <li><a href="#contact">Contact</a></li>
+  <li><a href="admin.html" id="adminLink" style="display:none;">Admin</a></li>
+  <li><a href="login.html" id="loginLink">Login</a></li>
+  <li><a href="register.html" id="registerLink">Register</a></li>
+  <li><a href="#" id="logoutBtn" style="display:none;">Logout</a></li>
+    </ul>
+    <div class="menu-toggle"><i class="fa-solid fa-bars"></i></div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>Find Your Perfect Rental</h1>
+        <p>Discover verified homes, apartments, and spaces at your fingertips.</p>
+        <a href="#properties" class="btn">Browse Properties</a>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Modern Home" />
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="about">
+    <h2>About RentNest</h2>
+    <p>
+      RentNest makes renting simple, safe, and stress-free.
+      Tenants can easily search verified listings while owners can list their properties in minutes.
+      We bring transparency, trust, and efficiency to the rental marketplace.
+    </p>
+  </section>
+
+  <!-- Properties -->
+  <section id="properties" class="container">
+    <h2>Available Properties</h2>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search by title, location, or details..." />
+    </div>
+    <!-- Filters for tenants -->
+    <div class="filters" id="filters" style="margin:16px 0; display:flex; gap:8px; flex-wrap:wrap;">
+      <input type="text" id="filterLocation" placeholder="Location (optional)" style="padding:8px;" />
+      <input type="number" id="filterMinPrice" placeholder="Min price" style="padding:8px; width:120px;" />
+      <input type="number" id="filterMaxPrice" placeholder="Max price" style="padding:8px; width:120px;" />
+      <select id="filterStatus" style="padding:8px;">
+        <option value="">Any status</option>
+        <option value="available">Available</option>
+        <option value="rented">Rented</option>
+      </select>
+      <button id="applyFilters" class="btn" style="padding:8px 12px;">Apply</button>
+      <button id="resetFilters" class="btn" style="padding:8px 12px; background:#ccc;">Reset</button>
+    </div>
+    <div class="property-list" id="propertyList"></div>
+  </section>
+
+  <!-- Add Property -->
+  <section id="add-property" class="container">
+    <div class="form-box">
+      <h2>Add Your Property</h2>
+      <input type="text" id="title" placeholder="Property Title" required />
+      <input type="text" id="location" placeholder="Location" required />
+      <input type="text" id="price" placeholder="Price (e.g., Rs.1200/month)" required />
+      <input type="url" id="imageUrl" placeholder="Image URL (optional)" />
+      <textarea id="details" rows="3" placeholder="Property Details (amenities, size, etc.)"></textarea>
+      <button onclick="addProperty()">Add Property</button>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <footer id="contact">
+    <div class="footer-content">
+      <h2>Contact Us</h2>
+      <p>Email: support@rentnest.com | Phone: +8882212345</p>
+      <p>&copy; 2025 RentNest. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- JS -->
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register - RentNest</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* Use site-wide styles; center auth box under the main navbar */
+    body { background: #f4f6f9; }
+    .auth-container { padding: 90px 20px 40px; display:flex; justify-content:center; }
+    .auth-box { background: white; padding: 30px; border-radius: 12px; box-shadow: 0px 4px 12px rgba(0,0,0,0.1); width: 360px; }
+    h2 { text-align:center; margin-bottom:18px; color:#1e3a8a; }
+    input, select, button { width:100%; padding:12px; margin:8px 0; border:1px solid #ccc; border-radius:8px; }
+    button { background:#1e3a8a; color:#fff; font-weight:bold; cursor:pointer; border:none }
+    button:hover { background:#153075 }
+    #message { text-align:center; margin-top:10px; font-size:14px }
+  </style>
+</head>
+<body>
+  <!-- Navbar (same as home) -->
+  <nav>
+    <div class="logo">
+      <i class="fa-solid fa-house-chimney"></i>
+      <h2>RentNest</h2>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html#home">Home</a></li>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#properties">Properties</a></li>
+      <li><a href="index.html#add-property">Add Property</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+      <li><a href="login.html" id="loginLink">Login</a></li>
+      <li><a href="register.html" id="registerLink">Register</a></li>
+      <li><a href="#" id="logoutBtn" style="display:none;">Logout</a></li>
+    </ul>
+    <div class="menu-toggle"><i class="fa-solid fa-bars"></i></div>
+  </nav>
+
+  <div class="auth-container">
+    <div class="auth-box">
+      <h2>Create Account</h2>
+      <form id="registerForm">
+        <input type="text" id="name" placeholder="Full Name" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <select id="role">
+          <option value="tenant">Tenant</option>
+          <option value="owner">Owner</option>
+          <option value="admin">Admin</option>
+        </select>
+        <input type="password" id="adminKey" placeholder="Admin key (required for admin)" style="display:none;" />
+        <button type="submit">Register</button>
+      </form>
+      <p id="message"></p>
+      <p style="text-align:center;">Already have an account? 
+        <a href="login.html" style="color:#1e3a8a;font-weight:bold;">Login</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("registerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const userData = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        password: document.getElementById("password").value,
+        role: document.getElementById("role").value,
+        adminKey: document.getElementById("adminKey").value
+      };
+      try {
+        const res = await fetch("http://localhost:5000/api/users", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(userData)
+        });
+        const data = await res.json();
+        const msg = document.getElementById("message");
+        msg.style.color = data.success ? "green" : "red";
+        msg.textContent = data.message || data.error;
+        if (data.success) document.getElementById("registerForm").reset();
+      } catch (err) {
+        document.getElementById("message").textContent = "❌ Network error: " + err.message;
+        document.getElementById("message").style.color = "red";
+      }
+    });
+    // Show/hide admin key input
+    document.getElementById('role').addEventListener('change', (e) => {
+      const v = e.target.value;
+      const adminKey = document.getElementById('adminKey');
+      if (v === 'admin') adminKey.style.display = 'block'; else adminKey.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
